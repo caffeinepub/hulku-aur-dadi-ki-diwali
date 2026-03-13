@@ -1,0 +1,286 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Font Faces ────────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: "Fraunces";
+  src: url("/assets/fonts/Fraunces.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Outfit";
+  src: url("/assets/fonts/Outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── Design Tokens ─────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --radius: 1rem;
+
+    /* Diwali dark palette */
+    --background: 0.12 0.04 290;
+    --foreground: 0.97 0.03 80;
+
+    --card: 0.15 0.05 285;
+    --card-foreground: 0.97 0.03 80;
+
+    --popover: 0.18 0.06 280;
+    --popover-foreground: 0.97 0.03 80;
+
+    /* Gold primary */
+    --primary: 0.78 0.16 75;
+    --primary-foreground: 0.12 0.04 290;
+
+    /* Deep purple secondary */
+    --secondary: 0.22 0.08 285;
+    --secondary-foreground: 0.97 0.03 80;
+
+    --muted: 0.2 0.05 285;
+    --muted-foreground: 0.65 0.06 80;
+
+    /* Orange accent */
+    --accent: 0.72 0.19 45;
+    --accent-foreground: 0.12 0.04 290;
+
+    --destructive: 0.65 0.22 22;
+    --destructive-foreground: 0.97 0.03 80;
+
+    --border: 0.3 0.08 285;
+    --input: 0.25 0.07 285;
+    --ring: 0.78 0.16 75;
+
+    /* Chart colors */
+    --chart-1: 0.78 0.16 75;
+    --chart-2: 0.72 0.19 45;
+    --chart-3: 0.65 0.22 22;
+    --chart-4: 0.55 0.22 300;
+    --chart-5: 0.5 0.18 140;
+
+    --sidebar: 0.15 0.05 285;
+    --sidebar-foreground: 0.97 0.03 80;
+    --sidebar-primary: 0.78 0.16 75;
+    --sidebar-primary-foreground: 0.12 0.04 290;
+    --sidebar-accent: 0.22 0.08 285;
+    --sidebar-accent-foreground: 0.97 0.03 80;
+    --sidebar-border: 0.3 0.08 285;
+    --sidebar-ring: 0.78 0.16 75;
+
+    /* Custom Diwali tokens */
+    --diwali-gold: oklch(0.78 0.16 75);
+    --diwali-orange: oklch(0.72 0.19 45);
+    --diwali-red: oklch(0.65 0.22 22);
+    --diwali-purple: oklch(0.4 0.18 290);
+    --diwali-deep: oklch(0.08 0.03 290);
+    --diwali-glow-gold: oklch(0.88 0.18 75);
+    --diwali-glow-orange: oklch(0.82 0.2 50);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Outfit", sans-serif;
+    overflow-x: hidden;
+  }
+}
+
+/* ─── Diwali Animations ─────────────────────────────────────────────────────── */
+@layer utilities {
+  /* Firework burst */
+  @keyframes firework-burst {
+    0% {
+      transform: scale(0) rotate(0deg);
+      opacity: 1;
+    }
+    60% {
+      opacity: 1;
+    }
+    100% {
+      transform: scale(1.8) rotate(30deg);
+      opacity: 0;
+    }
+  }
+
+  /* Floating diya */
+  @keyframes diya-float {
+    0%, 100% {
+      transform: translateY(0px) rotate(-3deg);
+    }
+    50% {
+      transform: translateY(-12px) rotate(3deg);
+    }
+  }
+
+  /* Sparkle twinkle */
+  @keyframes sparkle {
+    0%, 100% {
+      transform: scale(0) rotate(0deg);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1) rotate(180deg);
+      opacity: 1;
+    }
+  }
+
+  /* Panel slide in from right */
+  @keyframes panel-enter {
+    0% {
+      transform: translateX(100px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Panel slide in from left (going back) */
+  @keyframes panel-enter-left {
+    0% {
+      transform: translateX(-100px);
+      opacity: 0;
+    }
+    100% {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  /* Speech bubble pop in */
+  @keyframes bubble-pop {
+    0% {
+      transform: scale(0.5);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.05);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  /* Angry shake */
+  @keyframes angry-shake {
+    0%, 100% { transform: translateX(0) rotate(0deg); }
+    10% { transform: translateX(-6px) rotate(-2deg); }
+    20% { transform: translateX(6px) rotate(2deg); }
+    30% { transform: translateX(-6px) rotate(-1deg); }
+    40% { transform: translateX(6px) rotate(1deg); }
+    50% { transform: translateX(-4px) rotate(-1deg); }
+    60% { transform: translateX(4px) rotate(1deg); }
+    70% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+    90% { transform: translateX(-2px); }
+  }
+
+  /* Screen shake */
+  @keyframes screen-shake {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    10% { transform: translate(-3px, -2px) rotate(-0.5deg); }
+    20% { transform: translate(3px, 2px) rotate(0.5deg); }
+    30% { transform: translate(-3px, 2px) rotate(-0.5deg); }
+    40% { transform: translate(3px, -2px) rotate(0.5deg); }
+    50% { transform: translate(-2px, 3px) rotate(-0.3deg); }
+    60% { transform: translate(2px, -3px) rotate(0.3deg); }
+    70% { transform: translate(-2px, -2px); }
+    80% { transform: translate(2px, 2px); }
+    90% { transform: translate(-1px, 1px); }
+  }
+
+  /* Red pulse for angry state */
+  @keyframes angry-glow {
+    0%, 100% {
+      box-shadow: 0 0 15px 5px rgba(220, 50, 50, 0.4);
+    }
+    50% {
+      box-shadow: 0 0 30px 15px rgba(220, 50, 50, 0.7);
+    }
+  }
+
+  /* Gold shimmer */
+  @keyframes gold-shimmer {
+    0% { background-position: -200% center; }
+    100% { background-position: 200% center; }
+  }
+
+  /* Progress dot pulse */
+  @keyframes dot-pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.4); }
+  }
+
+  /* Star rotate */
+  @keyframes star-spin {
+    from { transform: rotate(0deg) scale(1); }
+    to { transform: rotate(360deg) scale(1.2); }
+  }
+
+  /* Rangoli spin */
+  @keyframes rangoli-spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Celebration bounce */
+  @keyframes celebrate-bounce {
+    0%, 100% { transform: translateY(0) scale(1); }
+    30% { transform: translateY(-20px) scale(1.1); }
+    60% { transform: translateY(-10px) scale(1.05); }
+  }
+
+  /* Flame flicker */
+  @keyframes flame {
+    0%, 100% { transform: scaleY(1) rotate(-2deg); }
+    50% { transform: scaleY(1.15) rotate(2deg); }
+  }
+
+  /* Gentle pulse */
+  @keyframes gentle-pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.85; transform: scale(1.03); }
+  }
+
+  /* Title glow */
+  @keyframes title-glow {
+    0%, 100% { text-shadow: 0 0 20px oklch(0.78 0.16 75 / 0.6), 0 0 40px oklch(0.72 0.19 45 / 0.3); }
+    50% { text-shadow: 0 0 40px oklch(0.78 0.16 75 / 0.9), 0 0 80px oklch(0.72 0.19 45 / 0.5), 0 0 120px oklch(0.65 0.22 22 / 0.2); }
+  }
+
+  .animate-firework { animation: firework-burst 1.5s ease-out forwards; }
+  .animate-diya-float { animation: diya-float 3s ease-in-out infinite; }
+  .animate-sparkle { animation: sparkle 2s ease-in-out infinite; }
+  .animate-panel-enter { animation: panel-enter 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+  .animate-panel-enter-left { animation: panel-enter-left 0.5s cubic-bezier(0.22, 0.61, 0.36, 1) forwards; }
+  .animate-bubble-pop { animation: bubble-pop 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+  .animate-angry-shake { animation: angry-shake 0.5s ease-in-out infinite; }
+  .animate-screen-shake { animation: screen-shake 0.5s ease-in-out; }
+  .animate-angry-glow { animation: angry-glow 1s ease-in-out infinite; }
+  .animate-gold-shimmer { animation: gold-shimmer 3s linear infinite; }
+  .animate-dot-pulse { animation: dot-pulse 1s ease-in-out infinite; }
+  .animate-star-spin { animation: star-spin 4s linear infinite; }
+  .animate-rangoli-spin { animation: rangoli-spin 20s linear infinite; }
+  .animate-celebrate { animation: celebrate-bounce 0.8s ease-out forwards; }
+  .animate-flame { animation: flame 0.8s ease-in-out infinite; }
+  .animate-gentle-pulse { animation: gentle-pulse 2s ease-in-out infinite; }
+  .animate-title-glow { animation: title-glow 2s ease-in-out infinite; }
+}
